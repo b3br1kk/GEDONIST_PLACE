@@ -1,12 +1,11 @@
-# Продолжение в новом чате
+# Продолжение (v4, 07.12.2026)
 
-Скажи в новом чате: «Продолжаем проект Место гедониста». Сайт v2 опубликован: зал → кнопка «Выйти во двор» → пролёт → карта двора (см. STATE.md, «17.11.2026, день»). Следующее: остальные секции из «Осталось» и проверка на живом сайте с телефона. Пункты 5–7 ниже выполнены.
+Скажи в Claude Code на ПК: «Продолжаем проект Место гедониста, v4». Концепция сменилась — раздел «v4» в STATE.md.
 
 Что сделать Claude в начале:
-1. Клонировать b3br1kk/GEDONIST_PLACE, прочитать STATE.md (разделы «16.11.2026, поздний вечер» и «17.11.2026, ночь») и этот файл.
-2. Загрузить навыки blender-artist (text-to-blender → blender-animation, blender-cameras, blender-rendering, animation-quality-gate).
-3. Проверить оба моста: Blender__execute_blender_code (порт 9876) и blender-assets__get_addon_status (9877). Если Blender не запущен — открыть его через computer use (приложение «Blender 5.3.0.0»), мост 9876 стартует сам. Открыть 3d/interior/interior.blend (bpy.ops.wm.open_mainfile через timer), выполнить exec(bpy.data.texts["real_lib.py"].as_string()).
-4. Свет вечера: eve(0.6) из real_lib.py (ext_eve из ext_lib.py не работает — мира INT_World больше нет). Рендеры дольше ~60 с запускать через rq([...]) — очередь в таймере, иначе мост отваливается по таймауту 80 с.
-5. Сделать черновик ускоренного пролёта (render.opengl animation, 960×600, MP4) → показать пользователю.
-6. После «да»: eve(0.6); камера CamFly; Cycles OptiX, 1600×1000, 64 сэмпла, адаптивный порог 0.015, шумодав OptiX (альбедо+нормали), bounces 8/4/3/8, transparent 64, persistent data; компоновщик GEDO_Comp включён (дымка + свечение); PNG в 3d/interior/fly60/f_####.png; render(animation=True). Перед стартом предупредить: ~2–2,5 ч, видеокарту не занимать.
-7. Затем: MP4 60 fps crf 16 + WebP-кадры для скролла, карта участка поверх последнего кадра (кликабельны дом, баня, чан, терраса).
+1. Клонировать b3br1kk/GEDONIST_PLACE, прочитать STATE.md (раздел «v4») и этот файл. Скилл webdev-studio.
+2. Запустить ОТДЕЛЬНУЮ Opera со своим профилем и портом отладки, открытую Оперу пользователя не трогать:
+   `& "$env:LOCALAPPDATA\Programs\Opera\opera.exe" --user-data-dir="$env:USERPROFILE\opera-claude" --remote-debugging-port=9333 --no-first-run`
+   (если opera.exe не там — найти через `Get-ChildItem $env:LOCALAPPDATA\Programs\Opera -Recurse -Filter opera.exe`). Проверить `http://127.0.0.1:9333/json/version`, подключаться Playwright `chromium.connectOverCDP('http://127.0.0.1:9333')`. Встроенный браузер Claude не использовать.
+3. В этой Опере: Instagram (вход делает пользователь сам) и ВК → отобрать фото и видео: вечер, зима, баня изнутри, чан с паром, кино на проекторе, завтрак, Reels. Сохранить в assets/raw/ с источником в assets/raw/SOURCES.md.
+4. Затем: brief.md и design-system/gedonist/MASTER.md под v4, copy/index.md по главам, вёрстка первого экрана + главы 16:00 (контрольная точка), критик, показ.
