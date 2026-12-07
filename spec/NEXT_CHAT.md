@@ -8,4 +8,5 @@
    `& "$env:LOCALAPPDATA\Programs\Opera\opera.exe" --user-data-dir="$env:USERPROFILE\opera-claude" --remote-debugging-port=9333 --no-first-run`
    (если opera.exe не там — найти через `Get-ChildItem $env:LOCALAPPDATA\Programs\Opera -Recurse -Filter opera.exe`). Проверить `http://127.0.0.1:9333/json/version`, подключаться Playwright `chromium.connectOverCDP('http://127.0.0.1:9333')`. Встроенный браузер Claude не использовать.
 3. В этой Опере: Instagram (вход делает пользователь сам) и ВК → отобрать фото и видео: вечер, зима, баня изнутри, чан с паром, кино на проекторе, завтрак, Reels. Сохранить в assets/raw/ с источником в assets/raw/SOURCES.md.
-4. Затем: brief.md и design-system/gedonist/MASTER.md под v4, copy/index.md по главам, вёрстка первого экрана + главы 16:00 (контрольная точка), критик, показ.
+4. Сделано 07.12: материалы, brief.md, MASTER.md, copy/index.md, контрольная точка (первый экран + 16:00).
+5. Дальше, после «да» пользователя по контрольной точке: главы 19:00, 22:00, 23:30, 10:00 по copy/index.md, блок цен с простым подбором (#ceny), адрес, подвал. Браузер для проверок — Opera GX пользователя на порту 9222, только новые вкладки.
