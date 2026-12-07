@@ -1,3 +1,5 @@
-assets/raw/
 qa/*.png
 __pycache__/
+
+# raw videos from Instagram/VK (~190 MB), links in assets/raw/SOURCES.md
+assets/raw/video/
