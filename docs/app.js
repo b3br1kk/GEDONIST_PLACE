@@ -315,33 +315,56 @@
       $('.rc-no', form).textContent = `${p(d.getDate())}${p(d.getMonth() + 1)}-${p(d.getHours())}${p(d.getMinutes())}`;
     }
 
-    // бумага выходит сверху вниз мелкими рывками: сначала шапка, потом строки, в конце рваный край
+    // бумага выезжает из щели принтера рывками, как настоящая лента
     const wrap = receipt.parentElement;
-    const SHOWN = 'inset(0 -80px -140px -80px)';
-    const cutAt = v => v >= 100 ? SHOWN : `inset(0 -80px ${(100 - v).toFixed(2)}% -80px)`;
-    function feed(full) {
+    const out_ = v => `translateY(${(v - 100).toFixed(2)}%)`;
+    function feed() {
       if (reduce) { wrap.classList.add('is-printed'); return; }
       if (anim) anim.cancel();
-      let at = full ? 0 : 93;
+      let at = 0, seed = 7;
       const stops = [at];
-      let seed = full ? 7 : 3;
       const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      while (at < 100) { at = Math.min(100, at + (full ? 3 + r() * 2.2 : 1.2 + r() * 0.8)); stops.push(at); }
+      while (at < 100) { at = Math.min(100, at + 3 + r() * 2.2); stops.push(at); }
       const n = stops.length - 1, frames = [];
       stops.forEach((v, i) => {
-        frames.push({ clipPath: cutAt(v), offset: i / n, easing: 'cubic-bezier(.2, .9, .3, 1)' });
-        if (i < n) frames.push({ clipPath: cutAt(stops[i + 1]), offset: (i + 0.42) / n, easing: 'linear' });
+        frames.push({ transform: out_(v), offset: i / n, easing: 'cubic-bezier(.2, .9, .3, 1)' });
+        if (i < n) frames.push({ transform: out_(stops[i + 1]), offset: (i + 0.42) / n, easing: 'linear' });
       });
       printer.classList.add('is-busy');
       wrap.classList.remove('is-printed');
-      anim = wrap.animate(frames, { duration: full ? n * 46 : n * 40, fill: 'forwards' });
-      anim.onfinish = () => { wrap.classList.add('is-printed'); anim.cancel(); anim = null; printer.classList.remove('is-busy'); };
+      anim = receipt.animate(frames, { duration: n * 52, fill: 'forwards' });
+      anim.onfinish = () => { wrap.classList.add('is-printed'); anim.cancel(); anim = null; if (!inks.length) printer.classList.remove('is-busy'); };
     }
     function hide() {
       if (anim) { anim.cancel(); anim = null; }
+      inks.forEach(a => a.cancel()); inks = [];
       printer.classList.remove('is-busy');
       wrap.classList.remove('is-printed');
       printed = false;
+    }
+
+    // изменения пропечатываются заново: строка за строкой, сверху вниз, как термоголовка
+    let inks = [];
+    function ink(els) {
+      inks.forEach(a => a.cancel()); inks = [];
+      if (reduce || !printed || !els.length) return;
+      let t = 0;
+      els.forEach(el => {
+        const lh = parseFloat(getComputedStyle(el).lineHeight) || el.offsetHeight;
+        const L = Math.max(1, Math.round(el.offsetHeight / lh));
+        const per = 150, frames = [{ clipPath: 'inset(0 0 100% 0)', offset: 0 }];
+        for (let k = 0; k < L; k++) {
+          const done = ((L - k - 1) / L * 100).toFixed(2) + '%';
+          frames.push({ clipPath: `inset(0 0 ${done} 0)`, offset: (k + 0.45) / L });
+          frames.push({ clipPath: `inset(0 0 ${done} 0)`, offset: (k + 1) / L });
+        }
+        const a = el.animate(frames, { duration: L * per, delay: t, fill: 'backwards', easing: 'linear' });
+        inks.push(a);
+        t += L * per + 70;
+      });
+      printer.classList.add('is-busy');
+      const last = inks[inks.length - 1];
+      last.onfinish = () => { if (inks.includes(last)) { inks = []; if (!anim) printer.classList.remove('is-busy'); } };
     }
 
     function update() {
@@ -359,11 +382,12 @@
         banya && ['Баня', '1 x 4 000.00', '=4 000.00'],
         chan && ['Чан', '1 x 4 000.00', '=4 000.00']
       ].filter(Boolean);
-      items.innerHTML = rows.map(row => {
-        const isNew = printed && !prevRows.some(r => r.join() === row.join());
-        return `<li${isNew ? ' class="is-new"' : ''}><span class="rc-name">${nb(row[0])}</span><span class="rc-calc"><span>${row[1]}</span><span>${row[2]}</span></span></li>`;
-      }).join('');
+      items.innerHTML = rows.map(row =>
+        `<li><span class="rc-name">${nb(row[0])}</span><span class="rc-calc"><span>${row[1]}</span><span>${row[2]}</span></span></li>`
+      ).join('');
+      const fresh = [...items.children].filter((li, i) => !prevRows[i] || prevRows[i].join() !== rows[i].join());
       prevRows = rows;
+      const was = { extra: extra.hidden ? '' : extra.textContent, msg: msg.textContent, total: out.textContent };
 
       const what = ['сутки', banya && 'баня', chan && 'чан'].filter(Boolean).join(' + ');
       let price = 'По сайту выходит ' + rub(total) + '.';
@@ -377,14 +401,16 @@
       }
       text = 'Здравствуйте! Хотим к вам: ' + (we ? 'выходные' : 'будни') + ', ' + guests + ', ' + what + '. ' + price + ' Подскажите свободные даты?';
       msg.textContent = text;
-      const next = (g === '26' ? 'от ' : '=') + sum(total);
-      if (out.textContent !== next) {
-        out.textContent = next;
-        out.classList.remove('is-changing'); void out.offsetWidth; out.classList.add('is-changing');
-      }
+      out.textContent = (g === '26' ? 'от ' : '=') + sum(total);
       status.textContent = '';
+      return [
+        ...fresh,
+        out.textContent !== was.total && out.parentElement,
+        !extra.hidden && extra.textContent !== was.extra && extra,
+        msg.textContent !== was.msg && msg
+      ].filter(Boolean);
     }
-    form.addEventListener('change', () => { update(); if (printed) feed(false); });
+    form.addEventListener('change', () => ink(update()));
     form.addEventListener('submit', e => e.preventDefault());
     stamp();
     update();
@@ -392,7 +418,7 @@
     // чек печатается заново каждый раз, когда к нему долистали; ушёл из кадра — снова прячется в принтер
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) { if (printed) hide(); return; }
-      if (!printed && e.intersectionRatio >= 0.2) { printed = true; stamp(); feed(true); }
+      if (!printed && e.intersectionRatio >= 0.2) { printed = true; stamp(); feed(); }
     }, { threshold: [0, 0.2] });
     io.observe($('.desk__right', form));
 
