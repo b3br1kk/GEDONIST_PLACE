@@ -253,7 +253,7 @@ body.menu-open .brand__mark path:first-child { fill: var(--carpet); }
 .hero__title .w { display: inline-block; }
 .hero__lead { margin-top: 1.15rem; max-width: 27rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.6; }
 .hero__actions { margin-top: 1.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-.hero__actions .link-arrow { color: var(--ink); }
+.hero__actions .btn--soc { align-self: stretch; padding-inline: 1.2rem; }
 
   list-style: none; margin: clamp(1.25rem, 3vh, 2rem) auto 0; padding: 0;
   width: min(var(--wrap), 100% - 2 * var(--gut));
