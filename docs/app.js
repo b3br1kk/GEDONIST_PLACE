@@ -36,10 +36,71 @@
     t.innerHTML = [...txt].map((c, i) => `<span class="d" style="--i:${i}" aria-hidden="true">${c}</span>`).join('');
   });
   // лист бумаги под кадром главы — через раз с другой стороны
-  $$('.hour:not(.hour--full):not(.hour--scene) .hour__media').forEach((fig, i) => {
+  $$('.hour:not(.hour--full) .hour__media').forEach((fig, i) => {
     fig.classList.add('has-sheet');
     fig.insertAdjacentHTML('afterbegin', `<span class="sheet${i % 2 ? ' sheet--b' : ''}" aria-hidden="true"></span>`);
   });
+  // бумажный фон главы: лист с рваным краем, белая сердцевина на разрыве, второй лист под ним
+  const papers = $$('.hour, .price, .contacts').map((sec, i) => {
+    sec.classList.add('has-paper');
+    sec.insertAdjacentHTML('afterbegin', `<div class="paper${i % 2 ? ' paper--b' : ''}" aria-hidden="true"><i class="paper__under"></i><i class="paper__shadow"><b></b></i><i class="paper__core"></i><i class="paper__face"></i></div>`);
+    return sec.firstElementChild;
+  });
+  function tear(w, h, seed) {
+    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const pts = [], walk = (len, fn) => { for (let t = 0; t < len; t += 6 + r() * 13) fn(t); };
+    walk(w, t => pts.push([t, 0, 0, 1]));
+    walk(h, t => pts.push([w, t, -1, 0]));
+    walk(w, t => pts.push([w - t, h, 0, -1]));
+    walk(h, t => pts.push([0, h - t, 1, 0]));
+    const core = [], face = [];
+    let bite = 0;
+    pts.forEach(([x, y, nx, ny]) => {
+      if (bite <= 0 && r() < 0.03) bite = 2 + Math.floor(r() * 4);
+      const d = r() * 4.5 + (bite-- > 0 ? 5 + r() * 6 : 0);
+      const e = d + 2 + r() * 4;
+      core.push(`${(x + nx * d).toFixed(1)}px ${(y + ny * d).toFixed(1)}px`);
+      face.push(`${(x + nx * e).toFixed(1)}px ${(y + ny * e).toFixed(1)}px`);
+    });
+    return [`polygon(${core})`, `polygon(${face})`];
+  }
+  function cut(p, i) {
+    const w = Math.round(p.offsetWidth), h = Math.round(p.offsetHeight);
+    if (!w || (p._w === w && p._h === h)) return;
+    p._w = w; p._h = h;
+    const [core, face] = tear(w, h, 11 + i * 131);
+    const [under] = tear(w, h, 5 + i * 71);
+    const [u, sh, c, f] = p.children;
+    u.style.clipPath = under;
+    sh.firstElementChild.style.clipPath = face;
+    c.style.clipPath = core;
+    f.style.clipPath = face;
+  }
+  // первый экран — тоже лист: рваный край, белая сердцевина, второй лист и тень под ним
+  const stage = $('.hero__stage');
+  let heroSheet = null;
+  if (stage) {
+    stage.insertAdjacentHTML('beforebegin', '<div class="hero__sheet"><i class="hero__under" aria-hidden="true"></i><i class="hero__shade" aria-hidden="true"><b></b></i><i class="hero__core" aria-hidden="true"></i></div>');
+    heroSheet = stage.previousElementSibling;
+    heroSheet.appendChild(stage);
+  }
+  function cutHero() {
+    if (!heroSheet) return;
+    const w = Math.round(stage.offsetWidth), h = Math.round(stage.offsetHeight);
+    if (!w || (heroSheet._w === w && heroSheet._h === h)) return;
+    heroSheet._w = w; heroSheet._h = h;
+    const [core, face] = tear(w, h, 97);
+    const [under] = tear(w, h, 43);
+    const [u, sh, c] = heroSheet.children;
+    u.style.clipPath = under; sh.firstElementChild.style.clipPath = face; c.style.clipPath = core;
+    stage.style.clipPath = face;
+  }
+  const cutAll = () => { papers.forEach(cut); cutHero(); };
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(cutAll);
+    papers.forEach(p => ro.observe(p));
+    if (stage) ro.observe(stage);
+  } else cutAll();
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-ready')));
 
   /* ---------- Свет по часам: цвета перетекают плавно по прокрутке ---------- */
@@ -235,44 +296,69 @@
   if (form) {
     const receipt = $('.receipt', form);
     const printer = $('.printer', form);
-    const lines = $('.receipt__lines', form);
+    const items = $('.rc-items', form);
     const out = $('output', form);
-    const extra = $('.receipt__extra', form);
-    const msg = $('.receipt__msg', form);
+    const extra = $('.rc-extra', form);
+    const msg = $('.rc-msg', form);
     const send = $('.receipt__send', form);
     const status = $('.receipt__status', form);
-    const date = $('.receipt__date', form);
-    const nb = s => s.replace(/ /g, ' ');
+    const nb = s => s.replace(/ /g, ' ');
     const rub = n => nb(n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽');
-    let text = '', printed = false, prevRows = [];
+    // суммы как на кассе: «20 000.00»
+    const sum = n => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + '.00';
+    let text = '', printed = false, prevRows = [], anim = null;
 
-    date.textContent = 'Заявка от ' + new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    function stamp() {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      $('.rc-date', form).textContent = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+      $('.rc-time', form).textContent = `${p(d.getHours())}:${p(d.getMinutes())}`;
+      $('.rc-no', form).textContent = `${p(d.getDate())}${p(d.getMonth() + 1)}-${p(d.getHours())}${p(d.getMinutes())}`;
+    }
 
+    // бумага выходит мелкими рывками: быстрый толчок на 3–5 % и короткая пауза
     function feed(full) {
       if (reduce) { receipt.classList.add('is-printed'); return; }
-      // бумага выходит рывками: короткий толчок — пауза — толчок
-      const stops = full ? [-101, -90, -86, -71, -66, -50, -45, -29, -24, -9, -5, 0] : [-9, -4, -2, 0];
-      const frames = stops.map((v, i) => ({ transform: `translateY(${v}%)`, offset: i / (stops.length - 1), easing: i % 2 ? 'steps(1, end)' : 'cubic-bezier(.3, 1.2, .5, 1)' }));
+      if (anim) anim.cancel();
+      let from = full ? -101 : -7;
+      const stops = [from];
+      let seed = full ? 7 : 3;
+      const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      while (from < 0) { from = Math.min(0, from + (full ? 3 + r() * 2.2 : 1.2 + r() * 0.8)); stops.push(from); }
+      const n = stops.length - 1, frames = [];
+      stops.forEach((v, i) => {
+        frames.push({ transform: `translateY(${v.toFixed(2)}%)`, offset: i / n, easing: 'cubic-bezier(.2, .9, .3, 1)' });
+        if (i < n) frames.push({ transform: `translateY(${stops[i + 1].toFixed(2)}%)`, offset: (i + 0.42) / n, easing: 'linear' });
+      });
       printer.classList.add('is-busy');
-      const anim = receipt.animate(frames, { duration: full ? 1250 : 320, fill: 'forwards' });
-      anim.onfinish = () => { receipt.classList.add('is-printed'); anim.cancel(); printer.classList.remove('is-busy'); };
+      receipt.classList.remove('is-printed');
+      anim = receipt.animate(frames, { duration: full ? n * 46 : n * 40, fill: 'forwards' });
+      anim.onfinish = () => { receipt.classList.add('is-printed'); anim.cancel(); anim = null; printer.classList.remove('is-busy'); };
+    }
+    function hide() {
+      if (anim) { anim.cancel(); anim = null; }
+      printer.classList.remove('is-busy');
+      receipt.classList.remove('is-printed');
+      printed = false;
     }
 
     function update() {
       const we = form.day.value === 'we';
       const g = form.guests.value;
       const banya = form.banya.checked, chan = form.chan.checked;
-      const total = (we ? 20000 : 15000) + (banya ? 4000 : 0) + (chan ? 4000 : 0);
+      const base = we ? 20000 : 15000;
+      const total = base + (banya ? 4000 : 0) + (chan ? 4000 : 0);
       const guests = g === '15' ? 'до 15 гостей' : g === '25' ? '16–25 гостей' : 'больше 25 гостей';
       const rows = [
-        [(we ? 'Выходные' : 'Будни') + ', сутки', rub(we ? 20000 : 15000)],
-        ['Гостей: ' + (g === '15' ? 'до 15' : g === '25' ? '16–25' : 'больше 25'), g === '25' ? '+500 ₽/ч' : g === '26' ? 'в чате' : '—'],
-        banya && ['Баня', rub(4000)],
-        chan && ['Чан', rub(4000)]
+        [(we ? 'Выходные' : 'Будни') + ', сутки', '1 x ' + sum(base), '=' + sum(base)],
+        g === '15' ? ['Гости: до 15', 'включено', '=0.00']
+          : g === '25' ? ['Гости: 16–25', 'сверх 15, в час', '+500.00']
+          : ['Гости: больше 25', 'расчёт в чате', '=?'],
+        banya && ['Баня', '1 x 4 000.00', '=4 000.00'],
+        chan && ['Чан', '1 x 4 000.00', '=4 000.00']
       ].filter(Boolean);
-      lines.innerHTML = rows.map(([a, b]) => {
-        const isNew = printed && !prevRows.some(r => r[0] === a && r[1] === b);
-        return `<li${isNew ? ' class="is-new"' : ''}><span>${nb(a)}</span><i></i><b>${nb(b)}</b></li>`;
+      items.innerHTML = rows.map(row => {
+        const isNew = printed && !prevRows.some(r => r.join() === row.join());
+        return `<li${isNew ? ' class="is-new"' : ''}><span class="rc-name">${nb(row[0])}</span><span class="rc-calc"><span>${row[1]}</span><span>${row[2]}</span></span></li>`;
       }).join('');
       prevRows = rows;
 
@@ -280,15 +366,15 @@
       let price = 'По сайту выходит ' + rub(total) + '.';
       extra.hidden = g === '15';
       if (g === '25') {
-        extra.textContent = '+ 500 ₽ в час за компанию сверх 15 гостей';
+        extra.textContent = '* +500.00 в час за компанию сверх 15 гостей';
         price = 'По сайту выходит ' + rub(total) + ' и 500 ₽ в час за компанию сверх 15 гостей.';
       } else if (g === '26') {
-        extra.textContent = 'Больше 25 гостей — посчитаем вместе в чате';
-        price = 'По сайту выходит от ' + rub(total) + ', но нас больше 25 — посчитаем вместе?';
+        extra.textContent = '* больше 25 гостей — посчитаем в чате';
+        price = 'По сайту выходит от ' + rub(total) + ', но нас больше 25 — посчитаем вместе?';
       }
       text = 'Здравствуйте! Хотим к вам: ' + (we ? 'выходные' : 'будни') + ', ' + guests + ', ' + what + '. ' + price + ' Подскажите свободные даты?';
       msg.textContent = text;
-      const next = (g === '26' ? 'от ' : '') + rub(total);
+      const next = (g === '26' ? 'от ' : '=') + sum(total);
       if (out.textContent !== next) {
         out.textContent = next;
         out.classList.remove('is-changing'); void out.offsetWidth; out.classList.add('is-changing');
@@ -297,15 +383,15 @@
     }
     form.addEventListener('change', () => { update(); if (printed) feed(false); });
     form.addEventListener('submit', e => e.preventDefault());
+    stamp();
     update();
 
-    // чек печатается один раз, когда блок попадает в кадр
-    new IntersectionObserver(([e], io) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      printed = true;
-      feed(true);
-    }, { threshold: 0.25 }).observe($('.desk__right', form));
+    // чек печатается заново каждый раз, когда к нему долистали; ушёл из кадра — снова прячется в принтер
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { if (printed) hide(); return; }
+      if (!printed && e.intersectionRatio >= 0.2) { printed = true; stamp(); feed(true); }
+    }, { threshold: [0, 0.2] });
+    io.observe($('.desk__right', form));
 
     function copy(t) {
       if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
@@ -320,33 +406,38 @@
     // ссылка открывает чат сама (обычный переход), копирование идёт параллельно
     send.addEventListener('click', () => {
       copy(text).then(
-        () => { status.textContent = 'Текст скопирован — вставьте его в чат.'; },
-        () => { status.textContent = 'Скопируйте текст заявки выше и вставьте в чат.'; }
+        () => { status.textContent = 'Текст скопирован — вставьте его в чат.'; },
+        () => { status.textContent = 'Скопируйте текст заявки из чека и вставьте в чат.'; }
       );
     });
   }
 
-  /* ---------- Карта: Яндекс Карты со своей бумажной темой ---------- */
+  /* ---------- Карта: Яндекс Карты в бумажной гамме дома ---------- */
   const mapEl = $('#map');
   if (mapEl) {
     const lat = +mapEl.dataset.lat, lng = +mapEl.dataset.lng;
     const key = mapEl.dataset.apikey || window.YMAPS_KEY || '';
-    const pinHTML = '<div class="map__pin"><span>Hedonist Place</span><svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 57S3 34 3 21a20 20 0 0 1 40 0c0 13-20 36-20 36z" fill="#A8301F"/><path d="M23 14.6c-1.5-2-4.8-1.3-4.8 1.4 0 2.6 4.8 5.8 4.8 5.8s4.8-3.2 4.8-5.8c0-2.7-3.3-3.4-4.8-1.4z" fill="#F2EBDF"/></svg></div>';
-    // тема карты из палитры дома: бумага, шалфей, вода цвета зимнего неба
+    const pinHTML = '<div class="map__pin"><span>Hedonist Place</span><svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 57S3 34 3 21a20 20 0 0 1 40 0c0 13-20 36-20 36z" fill="#FFFBF3"/><path d="M23 54S5.6 33 5.6 21a17.4 17.4 0 0 1 34.8 0C40.4 33 23 54 23 54z" fill="#A8301F"/><path d="M14.5 24.5 23 16.8l8.5 7.7v8.2h-5.6v-5.4h-5.8v5.4h-5.6z" fill="#F2EBDF"/></svg></div>';
+    // тема для JS API: бумага, шалфей, вода цвета зимнего неба, без лишних меток
     const theme = [
-      { elements: 'geometry', stylers: [{ saturation: -0.35 }] },
-      { tags: { any: ['landscape', 'land'] }, elements: 'geometry', stylers: [{ color: '#EEE6D6' }] },
-      { tags: { any: ['water'] }, elements: 'geometry', stylers: [{ color: '#B9C8C4' }] },
-      { tags: { any: ['park', 'vegetation', 'national_park'] }, elements: 'geometry', stylers: [{ color: '#D3DBC6' }] },
-      { tags: { any: ['road'] }, elements: 'geometry', stylers: [{ color: '#FBF8F1' }] },
-      { tags: { any: ['road'] }, elements: 'geometry.outline', stylers: [{ color: '#D9CDB8' }] },
-      { tags: { any: ['building'] }, elements: 'geometry', stylers: [{ color: '#E2D6C2' }] },
-      { tags: { any: ['poi', 'transit'] }, elements: 'label', stylers: [{ visibility: 'off' }] },
-      { elements: 'label.text.fill', stylers: [{ color: '#4D5148' }] },
-      { elements: 'label.text.outline', stylers: [{ color: '#F2EBDF' }] }
+      { elements: 'geometry', stylers: [{ saturation: -0.4 }] },
+      { tags: { any: ['landscape', 'land'] }, elements: 'geometry', stylers: [{ color: '#EDE4D2' }] },
+      { tags: { any: ['urban_area', 'residential'] }, elements: 'geometry', stylers: [{ color: '#E5DAC5' }] },
+      { tags: { any: ['water'] }, elements: 'geometry', stylers: [{ color: '#AFC0BD' }] },
+      { tags: { any: ['park', 'vegetation', 'national_park', 'forest'] }, elements: 'geometry', stylers: [{ color: '#C9D2BA' }] },
+      { tags: { any: ['road'] }, elements: 'geometry.fill', stylers: [{ color: '#FBF7EE' }] },
+      { tags: { any: ['road'] }, elements: 'geometry.outline', stylers: [{ color: '#D3C6AE' }] },
+      { tags: { any: ['building'] }, elements: 'geometry', stylers: [{ color: '#DCCFB8' }] },
+      { tags: { any: ['poi', 'transit', 'entrance'] }, stylers: [{ visibility: 'off' }] },
+      { elements: 'label.text.fill', stylers: [{ color: '#45503F' }] },
+      { elements: 'label.text.outline', stylers: [{ color: '#F3ECDD' }, { opacity: 0.9 }] }
     ];
     const iframe = () => {
-      mapEl.innerHTML = `<iframe title="Карта: Hedonist Place в Сингапае" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${lng}%2C${lat}&z=12&pt=${lng},${lat},pm2rdl&l=map"></iframe>`;
+      mapEl.innerHTML = `<iframe title="Карта: Hedonist Place в Сингапае" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${lng}%2C${lat}&z=12&pt=${lng},${lat},pm2dgm&l=map"></iframe>`
+        + '<i class="map__tone map__tone--ink" aria-hidden="true"></i><i class="map__tone map__tone--paper" aria-hidden="true"></i>'
+        + `<div class="map__still" aria-hidden="true">${pinHTML}</div>`
+        + '<button class="map__go" type="button">Нажмите, чтобы двигать карту</button>';
+      $('.map__go', mapEl).addEventListener('click', () => mapEl.classList.add('is-live'));
     };
     const v3 = () => new Promise((ok, fail) => {
       const s = document.createElement('script');
@@ -356,6 +447,7 @@
     }).then(() => window.ymaps3.ready).then(() => {
       const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = window.ymaps3;
       mapEl.innerHTML = '';
+      mapEl.classList.add('is-v3', 'is-live');
       const map = new YMap(mapEl, { location: { center: [lng, lat], zoom: 12 }, behaviors: ['drag', 'pinchZoom', 'dblClick'] });
       map.addChild(new YMapDefaultSchemeLayer({ customization: theme }));
       map.addChild(new YMapDefaultFeaturesLayer());
