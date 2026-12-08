@@ -18,7 +18,7 @@
   <link rel="preload" href="vendor/fonts/Italiana-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="vendor/fonts/GolosText-wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/img/hero-tyul-1920.webp?v=2" as="image" media="(min-aspect-ratio: 4/5)">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-light="day">
@@ -82,6 +82,10 @@
         <p class="hero__actions">
           <a class="btn" href="#ceny">Посчитать свой вечер</a>
           <a class="link-arrow" href="#v1600">Один вечер по&nbsp;часам <svg class="arr" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1.5v12.5M1.75 9.75 6 14l4.25-4.25"/></svg></a>
+        </p>
+        <p class="soc hero__soc">
+          <a class="btn btn--soc" href="https://vk.com/mesto.gedonista" target="_blank" rel="noopener"><svg class="soc__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6"/><path d="M6 8.2 8.6 15.8 11.2 8.2M13.6 8.2v7.6M18.4 8.2l-4.4 3.8 4.6 3.8"/></svg>ВКонтакте</a>
+          <a class="btn btn--soc" href="https://www.instagram.com/mesto.gedonista/" target="_blank" rel="noopener"><svg class="soc__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="soc__dot" cx="17.4" cy="6.6" r="1.1"/></svg>Instagram<sup>*</sup></a>
         </p>
       </div>
     </div>
@@ -242,8 +246,8 @@
             <h3 class="pick__title">Ваш вечер</h3>
             <fieldset class="pick__group">
               <legend>Когда</legend>
-              <label class="chip"><input type="radio" name="day" value="wd"><span>Будни, пн–чт</span></label>
-              <label class="chip"><input type="radio" name="day" value="we" checked><span>Выходные, пт–вс</span></label>
+              <label class="chip"><input type="radio" name="day" value="wd" checked><span>Будни, пн–чт</span></label>
+              <label class="chip"><input type="radio" name="day" value="we"><span>Выходные, пт–вс</span></label>
             </fieldset>
             <fieldset class="pick__group">
               <legend>Сколько вас</legend>
@@ -253,8 +257,8 @@
             </fieldset>
             <fieldset class="pick__group">
               <legend>Что добавить</legend>
-              <label class="chip"><input type="checkbox" name="banya" checked><span>Баня +4&nbsp;000&nbsp;₽</span></label>
-              <label class="chip"><input type="checkbox" name="chan" checked><span>Чан +4&nbsp;000&nbsp;₽</span></label>
+              <label class="chip"><input type="checkbox" name="banya"><span>Баня +4&nbsp;000&nbsp;₽</span></label>
+              <label class="chip"><input type="checkbox" name="chan"><span>Чан +4&nbsp;000&nbsp;₽</span></label>
             </fieldset>
           </div>
         </div>
@@ -313,12 +317,14 @@
           <dl class="contacts__list">
             <div><dt>Адрес</dt><dd class="contacts__addr">Посёлок Сингапай,<br>территория КФХ&nbsp;«Рута», 12/2</dd></div>
             <div><dt>Дорога</dt><dd>10&nbsp;минут от&nbsp;Нефтеюганска. Такси обратно лучше заказать заранее&nbsp;— машину сюда ждут минут двадцать.</dd></div>
-            <div><dt>Написать</dt><dd><a href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Чат в&nbsp;MAX</a></dd></div>
-            <div><dt>Фото и&nbsp;видео</dt><dd><a href="https://www.instagram.com/mesto.gedonista/" target="_blank" rel="noopener">Instagram @mesto.gedonista</a><br><a href="https://vk.com/mesto.gedonista" target="_blank" rel="noopener">ВК mesto.gedonista</a></dd></div>
           </dl>
           <p class="contacts__links">
             <a class="btn" href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
             <a class="btn btn--ghost" href="https://yandex.ru/maps/?rtext=~61.160146%2C72.664768&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в&nbsp;Яндекс Картах</a>
+          </p>
+          <p class="soc contacts__soc">
+            <a class="btn btn--soc" href="https://vk.com/mesto.gedonista" target="_blank" rel="noopener"><svg class="soc__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6"/><path d="M6 8.2 8.6 15.8 11.2 8.2M13.6 8.2v7.6M18.4 8.2l-4.4 3.8 4.6 3.8"/></svg>ВКонтакте</a>
+            <a class="btn btn--soc" href="https://www.instagram.com/mesto.gedonista/" target="_blank" rel="noopener"><svg class="soc__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="soc__dot" cx="17.4" cy="6.6" r="1.1"/></svg>Instagram<sup>*</sup></a>
           </p>
           </div>
         </div>
@@ -331,9 +337,11 @@
             <p class="map-card__meta">61,16°&nbsp;с.&nbsp;ш. · 72,66°&nbsp;в.&nbsp;д.</p>
             <a class="map-card__link" href="https://yandex.ru/maps/org/mesto_gedonista/96885686650/" target="_blank" rel="noopener">Открыть в&nbsp;Яндекс Картах</a>
           </div>
-          <div class="map" id="map" data-lat="61.160146" data-lng="72.664768" data-apikey="" role="region" aria-label="Карта: Hedonist Place в Сингапае">
-            <a class="map__fallback" href="https://yandex.ru/maps/org/mesto_gedonista/96885686650/" target="_blank" rel="noopener">Открыть карту в&nbsp;Яндекс Картах</a>
-          </div>
+          <a class="map" id="map" href="https://yandex.ru/maps/org/mesto_gedonista/96885686650/" target="_blank" rel="noopener" aria-label="Открыть Hedonist Place в Яндекс Картах">
+            <img class="map__img" src="https://static-maps.yandex.ru/1.x/?ll=72.664768,61.160146&amp;z=11&amp;l=map&amp;size=650,450&amp;lang=ru_RU" width="650" height="450" alt="Карта: Сингапай у трассы Р-404, Hedonist Place в центре" loading="lazy" decoding="async">
+            <i class="map__tone map__tone--ink" aria-hidden="true"></i><i class="map__tone map__tone--paper" aria-hidden="true"></i>
+            <span class="map__still" aria-hidden="true"><span class="map__pin"><span>Hedonist Place</span><svg viewBox="0 0 46 58"><path d="M23 57S3 34 3 21a20 20 0 0 1 40 0c0 13-20 36-20 36z" fill="#FFFBF3"/><path d="M23 54S5.6 33 5.6 21a17.4 17.4 0 0 1 34.8 0C40.4 33 23 54 23 54z" fill="#A8301F"/><path d="M14.5 24.5 23 16.8l8.5 7.7v8.2h-5.6v-5.4h-5.8v5.4h-5.6z" fill="#F2EBDF"/></svg></span></span>
+          </a>
         </div>
         <figure class="contacts__photo">
           <img src="assets/img/dom-noch-900.webp?v=2" srcset="assets/img/dom-noch-600.webp?v=2 600w, assets/img/dom-noch-900.webp?v=2 900w"
@@ -368,11 +376,11 @@
       </div>
     </div>
     <div class="foot__base">
-      <p>Фото и&nbsp;видео&nbsp;— из&nbsp;Instagram и&nbsp;ВК дома (@mesto.gedonista), часть кадров снята летом. Цены&nbsp;— от&nbsp;владельца, ноябрь 2026. Демо-концепт, не&nbsp;официальный сайт базы.</p>
+      <p>Фото и&nbsp;видео&nbsp;— из&nbsp;Instagram и&nbsp;ВК дома (@mesto.gedonista), часть кадров снята летом. *Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;России. Цены&nbsp;— от&nbsp;владельца, ноябрь 2026. Демо-концепт, не&nbsp;официальный сайт базы.</p>
       <a class="foot__top" href="#top">Наверх <svg class="arr arr--up" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1.5v12.5M1.75 9.75 6 14l4.25-4.25"/></svg></a>
     </div>
   </footer>
 
-  <script src="app.js?v=17" defer></script>
+  <script src="app.js?v=18" defer></script>
 </body>
 </html>

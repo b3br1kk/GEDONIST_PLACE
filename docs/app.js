@@ -315,29 +315,32 @@
       $('.rc-no', form).textContent = `${p(d.getDate())}${p(d.getMonth() + 1)}-${p(d.getHours())}${p(d.getMinutes())}`;
     }
 
-    // бумага выходит мелкими рывками: быстрый толчок на 3–5 % и короткая пауза
+    // бумага выходит сверху вниз мелкими рывками: сначала шапка, потом строки, в конце рваный край
+    const wrap = receipt.parentElement;
+    const SHOWN = 'inset(0 -80px -140px -80px)';
+    const cutAt = v => v >= 100 ? SHOWN : `inset(0 -80px ${(100 - v).toFixed(2)}% -80px)`;
     function feed(full) {
-      if (reduce) { receipt.classList.add('is-printed'); return; }
+      if (reduce) { wrap.classList.add('is-printed'); return; }
       if (anim) anim.cancel();
-      let from = full ? -101 : -7;
-      const stops = [from];
+      let at = full ? 0 : 93;
+      const stops = [at];
       let seed = full ? 7 : 3;
       const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      while (from < 0) { from = Math.min(0, from + (full ? 3 + r() * 2.2 : 1.2 + r() * 0.8)); stops.push(from); }
+      while (at < 100) { at = Math.min(100, at + (full ? 3 + r() * 2.2 : 1.2 + r() * 0.8)); stops.push(at); }
       const n = stops.length - 1, frames = [];
       stops.forEach((v, i) => {
-        frames.push({ transform: `translateY(${v.toFixed(2)}%)`, offset: i / n, easing: 'cubic-bezier(.2, .9, .3, 1)' });
-        if (i < n) frames.push({ transform: `translateY(${stops[i + 1].toFixed(2)}%)`, offset: (i + 0.42) / n, easing: 'linear' });
+        frames.push({ clipPath: cutAt(v), offset: i / n, easing: 'cubic-bezier(.2, .9, .3, 1)' });
+        if (i < n) frames.push({ clipPath: cutAt(stops[i + 1]), offset: (i + 0.42) / n, easing: 'linear' });
       });
       printer.classList.add('is-busy');
-      receipt.classList.remove('is-printed');
-      anim = receipt.animate(frames, { duration: full ? n * 46 : n * 40, fill: 'forwards' });
-      anim.onfinish = () => { receipt.classList.add('is-printed'); anim.cancel(); anim = null; printer.classList.remove('is-busy'); };
+      wrap.classList.remove('is-printed');
+      anim = wrap.animate(frames, { duration: full ? n * 46 : n * 40, fill: 'forwards' });
+      anim.onfinish = () => { wrap.classList.add('is-printed'); anim.cancel(); anim = null; printer.classList.remove('is-busy'); };
     }
     function hide() {
       if (anim) { anim.cancel(); anim = null; }
       printer.classList.remove('is-busy');
-      receipt.classList.remove('is-printed');
+      wrap.classList.remove('is-printed');
       printed = false;
     }
 
@@ -412,53 +415,4 @@
     });
   }
 
-  /* ---------- Карта: Яндекс Карты в бумажной гамме дома ---------- */
-  const mapEl = $('#map');
-  if (mapEl) {
-    const lat = +mapEl.dataset.lat, lng = +mapEl.dataset.lng;
-    const key = mapEl.dataset.apikey || window.YMAPS_KEY || '';
-    const pinHTML = '<div class="map__pin"><span>Hedonist Place</span><svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 57S3 34 3 21a20 20 0 0 1 40 0c0 13-20 36-20 36z" fill="#FFFBF3"/><path d="M23 54S5.6 33 5.6 21a17.4 17.4 0 0 1 34.8 0C40.4 33 23 54 23 54z" fill="#A8301F"/><path d="M14.5 24.5 23 16.8l8.5 7.7v8.2h-5.6v-5.4h-5.8v5.4h-5.6z" fill="#F2EBDF"/></svg></div>';
-    // тема для JS API: бумага, шалфей, вода цвета зимнего неба, без лишних меток
-    const theme = [
-      { elements: 'geometry', stylers: [{ saturation: -0.4 }] },
-      { tags: { any: ['landscape', 'land'] }, elements: 'geometry', stylers: [{ color: '#EDE4D2' }] },
-      { tags: { any: ['urban_area', 'residential'] }, elements: 'geometry', stylers: [{ color: '#E5DAC5' }] },
-      { tags: { any: ['water'] }, elements: 'geometry', stylers: [{ color: '#AFC0BD' }] },
-      { tags: { any: ['park', 'vegetation', 'national_park', 'forest'] }, elements: 'geometry', stylers: [{ color: '#C9D2BA' }] },
-      { tags: { any: ['road'] }, elements: 'geometry.fill', stylers: [{ color: '#FBF7EE' }] },
-      { tags: { any: ['road'] }, elements: 'geometry.outline', stylers: [{ color: '#D3C6AE' }] },
-      { tags: { any: ['building'] }, elements: 'geometry', stylers: [{ color: '#DCCFB8' }] },
-      { tags: { any: ['poi', 'transit', 'entrance'] }, stylers: [{ visibility: 'off' }] },
-      { elements: 'label.text.fill', stylers: [{ color: '#45503F' }] },
-      { elements: 'label.text.outline', stylers: [{ color: '#F3ECDD' }, { opacity: 0.9 }] }
-    ];
-    const iframe = () => {
-      mapEl.innerHTML = `<iframe title="Карта: Hedonist Place в Сингапае" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=${lng}%2C${lat}&z=12&pt=${lng},${lat},pm2dgm&l=map"></iframe>`
-        + '<i class="map__tone map__tone--ink" aria-hidden="true"></i><i class="map__tone map__tone--paper" aria-hidden="true"></i>'
-        + `<div class="map__still" aria-hidden="true">${pinHTML}</div>`
-        + '<button class="map__go" type="button">Нажмите, чтобы двигать карту</button>';
-      $('.map__go', mapEl).addEventListener('click', () => mapEl.classList.add('is-live'));
-    };
-    const v3 = () => new Promise((ok, fail) => {
-      const s = document.createElement('script');
-      s.src = `https://api-maps.yandex.ru/v3/?apikey=${encodeURIComponent(key)}&lang=ru_RU`;
-      s.onload = ok; s.onerror = fail;
-      document.head.appendChild(s);
-    }).then(() => window.ymaps3.ready).then(() => {
-      const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = window.ymaps3;
-      mapEl.innerHTML = '';
-      mapEl.classList.add('is-v3', 'is-live');
-      const map = new YMap(mapEl, { location: { center: [lng, lat], zoom: 12 }, behaviors: ['drag', 'pinchZoom', 'dblClick'] });
-      map.addChild(new YMapDefaultSchemeLayer({ customization: theme }));
-      map.addChild(new YMapDefaultFeaturesLayer());
-      const pin = document.createElement('div');
-      pin.innerHTML = pinHTML;
-      map.addChild(new YMapMarker({ coordinates: [lng, lat] }, pin.firstElementChild));
-    });
-    new IntersectionObserver(([e], io) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      if (key) v3().catch(iframe); else iframe();
-    }, { rootMargin: '400px 0px' }).observe(mapEl);
-  }
 })();
