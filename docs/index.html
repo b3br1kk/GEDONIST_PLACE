@@ -6,87 +6,139 @@
   <title>Место гедониста — дом с баней и чаном в Сингапае</title>
   <meta name="description" content="Целый дом на вашу компанию: баня, чан под открытым небом, кино на проекторе. 10 минут от Нефтеюганска.">
   <meta name="theme-color" content="#F2EBDF">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Место, где телефон кладут экраном вниз">
   <meta property="og:description" content="Дом с баней и чаном целиком на вашу компанию. Сингапай, 10 минут от Нефтеюганска.">
   <meta property="og:image" content="https://b3br1kk.github.io/GEDONIST_PLACE/assets/img/og-1200.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2EBDF'/%3E%3Cpath d='M16 8c-2.6-3.4-8-2-8 2.4 0 4.2 8 9.6 8 9.6s8-5.4 8-9.6C24 6 18.6 4.6 16 8z' fill='%23A8301F'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E211C'/%3E%3Cpath d='M16 11.2c-1.9-2.6-6-1.6-6 1.8 0 3.2 6 7.3 6 7.3s6-4.1 6-7.3c0-3.4-4.1-4.4-6-1.8z' fill='%23C0714A'/%3E%3C/svg%3E">
   <link rel="preload" href="vendor/fonts/Prata-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="preload" href="vendor/fonts/GolosText-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/img/hero-tyul-1280.webp" as="image" media="(min-aspect-ratio: 4/5)">
+  <link rel="stylesheet" href="styles.css?v=11">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-light="day">
   <a class="skip" href="#v1600">К главам вечера</a>
 
-  <header class="hero" id="top">
-    <div class="hero__media" aria-hidden="true">
-      <video class="hero__video" muted loop playsinline preload="none"
-             poster="assets/img/hero-tyul-1280.webp"
-             data-src-wide="assets/video/hero-tyul-1280.mp4?v=1" data-poster-wide="assets/img/hero-tyul-1280.webp"
-             data-src-tall="assets/video/hero-tyul-720v.mp4?v=1" data-poster-tall="assets/img/hero-tyul-720v.webp"></video>
+  <!-- ===== Шапка ===== -->
+  <header class="head" id="head">
+    <p class="head__demo"><span class="demo__long">Демо-концепт сайта для «Места гедониста». Пока не официальный сайт базы.</span><span class="demo__short">Демо-концепт. Не официальный сайт базы.</span></p>
+    <div class="head__bar">
+      <a class="brand" href="#top" aria-label="Место гедониста&nbsp;— наверх">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 11.2c-1.9-2.6-6-1.6-6 1.8 0 3.2 6 7.3 6 7.3s6-4.1 6-7.3c0-3.4-4.1-4.4-6-1.8z"/><path class="brand__roof" d="M4.5 14.5 16 5l11.5 9.5"/></svg>
+        <span class="brand__name">Место гедониста</span>
+      </a>
+      <nav class="hours" aria-label="Вечер по часам">
+        <span class="hours__pill" aria-hidden="true"></span>
+        <a href="#v1600" data-hour="v1600"><time>16:00</time><span>Приезд</span></a>
+        <a href="#v1900" data-hour="v1900"><time>19:00</time><span>Баня</span></a>
+        <a href="#v2200" data-hour="v2200"><time>22:00</time><span>Чан</span></a>
+        <a href="#v2330" data-hour="v2330"><time>23:30</time><span>Кино</span></a>
+        <a href="#v1000" data-hour="v1000"><time>10:00</time><span>Завтрак</span></a>
+      </nav>
+      <nav class="head__links" aria-label="Разделы">
+        <a href="#ceny">Цены</a>
+        <a href="#adres">Как доехать</a>
+      </nav>
+      <a class="btn btn--sm head__cta" href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__icon" aria-hidden="true"></span><span class="menu-btn__label">Меню</span></button>
     </div>
-    <p class="demo"><span class="demo__long">Демо-концепт сайта для «Места гедониста». Пока не официальный сайт базы.</span><span class="demo__short">Демо-концепт. Не официальный сайт базы.</span></p>
-    <nav class="mast" aria-label="Главное">
-      <a class="mast__name" href="#top">Место гедониста</a>
-      <a class="mast__link" href="#ceny">Цены</a>
-      <a class="mast__link" href="#adres">Как доехать</a>
-    </nav>
-    <div class="hero__copy">
-      <h1 class="hero__title">Место, где телефон кладут экраном вниз</h1>
-      <p class="hero__lead">Дом с&nbsp;баней и&nbsp;чаном целиком на&nbsp;вашу компанию. Сингапай, 10&nbsp;минут от&nbsp;Нефтеюганска.</p>
-      <p class="hero__actions">
-        <a class="btn" href="#ceny">Посчитать свой вечер</a>
-      </p>
-    </div>
-    <a class="hero__next" href="#v1600">Один вечер по&nbsp;часам <span class="hero__arrow" aria-hidden="true">↓</span></a>
+    <div class="head__progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <main>
-    <section class="hour hour--photo-right" id="v1600" data-light="dusk" aria-labelledby="h-1600">
+  <!-- Меню на телефоне -->
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__hours" aria-label="Вечер по часам">
+      <a href="#v1600"><time>16:00</time> Приезд</a>
+      <a href="#v1900"><time>19:00</time> Баня</a>
+      <a href="#v2200"><time>22:00</time> Чан</a>
+      <a href="#v2330"><time>23:30</time> Кино</a>
+      <a href="#v1000"><time>10:00</time> Завтрак</a>
+    </nav>
+    <nav class="menu__links" aria-label="Разделы">
+      <a href="#ceny">Цены и&nbsp;подбор</a>
+      <a href="#adres">Как доехать</a>
+    </nav>
+    <a class="btn menu__cta" href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
+    <p class="menu__foot">Сингапай · 10&nbsp;минут от&nbsp;Нефтеюганска</p>
+  </div>
+
+  <!-- ===== Первый экран ===== -->
+  <section class="hero" id="top" aria-labelledby="h-top">
+    <div class="hero__stage">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none"
+               poster="assets/img/hero-tyul-1280.webp"
+               data-src-wide="assets/video/hero-tyul-1280.mp4?v=1" data-poster-wide="assets/img/hero-tyul-1280.webp"
+               data-src-tall="assets/video/hero-tyul-720v.mp4?v=1" data-poster-tall="assets/img/hero-tyul-720v.webp"></video>
+      </div>
+      <div class="hero__copy">
+        <h1 class="hero__title" id="h-top">Место, где телефон кладут экраном вниз</h1>
+        <p class="hero__lead">Дом с&nbsp;баней и&nbsp;чаном целиком на&nbsp;вашу компанию. Сингапай, 10&nbsp;минут от&nbsp;Нефтеюганска.</p>
+        <p class="hero__actions">
+          <a class="btn" href="#ceny">Посчитать свой вечер</a>
+          <a class="link-arrow" href="#v1600">Один вечер по&nbsp;часам <svg class="arr" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1.5v12.5M1.75 9.75 6 14l4.25-4.25"/></svg></a>
+        </p>
+      </div>
+    </div>
+    <div class="between between--start"><span class="between__line" aria-hidden="true"></span><p class="between__text"><span class="between__gap">Один зимний вечер</span> Вечер начинается в&nbsp;четыре</p></div>
+  </section>
+
+  <main class="evening">
+
+    <!-- 16:00 -->
+    <section class="hour hour--right" id="v1600" data-light="dusk" aria-labelledby="h-1600">
       <div class="hour__text">
         <p class="hour__time"><time datetime="16:00">16:00</time></p>
-        <h2 class="hour__title" id="h-1600">Приезжаете — дом ваш целиком</h2>
+        <h2 class="hour__title" id="h-1600">Приезжаете&nbsp;— дом ваш целиком</h2>
         <p class="hour__body">Зимой к&nbsp;четырём уже темнеет, и&nbsp;дом встречает светом в&nbsp;панорамных дверях. До&nbsp;утра здесь только ваша компания: зал с&nbsp;фермами под&nbsp;крышей, две спальни, веранда и&nbsp;двор.</p>
-        <p class="hour__note">Днём и&nbsp;вечером — до&nbsp;25&nbsp;гостей, ночуют&nbsp;шестеро.</p>
+        <p class="hour__note">Днём и&nbsp;вечером&nbsp;— до&nbsp;25&nbsp;гостей, ночуют&nbsp;шестеро.</p>
       </div>
       <figure class="hour__media">
-        <div class="hour__frame">
+        <div class="frame">
           <img src="assets/img/16-zal-noch-1440.webp?v=1"
                srcset="assets/img/16-zal-noch-900.webp?v=1 900w, assets/img/16-zal-noch-1440.webp?v=1 1440w"
-               sizes="(min-width: 900px) 52vw, 100vw" width="1440" height="1800"
+               sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="1800"
                alt="Зал вечером: тюль вдоль панорамных окон, деревянные фермы под крышей, в глубине горит ёлка" loading="lazy" decoding="async">
         </div>
-        <figcaption>Зал в&nbsp;декабре. Фото из&nbsp;Instagram <a href="https://www.instagram.com/p/DDzs0HCvqRf/" rel="noopener" target="_blank">@mesto.gedonista</a></figcaption>
+        <figcaption>Зал в&nbsp;декабре · <a href="https://www.instagram.com/p/DDzs0HCvqRf/" rel="noopener" target="_blank">Instagram</a></figcaption>
       </figure>
     </section>
 
-    <section class="hour hour--photo-left" id="v1900" data-light="steam" aria-labelledby="h-1900">
+    <div class="between"><span class="between__line" aria-hidden="true"></span><p class="between__text"><span class="between__gap">Через три часа</span> Пока топится баня</p></div>
+
+    <!-- 19:00 -->
+    <section class="hour hour--left" id="v1900" data-light="steam" aria-labelledby="h-1900">
       <div class="hour__text">
         <p class="hour__time"><time datetime="19:00">19:00</time></p>
         <h2 class="hour__title" id="h-1900">Баня стоит отдельно, через&nbsp;двор</h2>
-        <p class="hour__body">Её топят и&nbsp;в&nbsp;−37, если попросите. От&nbsp;бани до&nbsp;чана — несколько шагов по&nbsp;снегу.</p>
+        <p class="hour__body">Её топят и&nbsp;в&nbsp;−37, если попросите. От&nbsp;бани до&nbsp;чана&nbsp;— несколько шагов по&nbsp;снегу.</p>
         <blockquote class="hour__quote">
           <p>«Баня шикарная»</p>
           <cite>Кристина Фила, отзыв на&nbsp;Яндекс Картах</cite>
         </blockquote>
-        <p class="hour__note">Баня — 4&nbsp;000&nbsp;₽ к&nbsp;аренде, в&nbsp;любой день.</p>
+        <p class="hour__note">Баня&nbsp;— 4&nbsp;000&nbsp;₽ к&nbsp;аренде, в&nbsp;любой день.</p>
       </div>
       <figure class="hour__media">
-        <div class="hour__frame">
-          <video class="hour__video" muted loop playsinline preload="none" width="864" height="1080"
-                 poster="assets/img/19-banya-864.webp?v=2" data-src="assets/video/19-banya-864.mp4?v=2"
-                 aria-label="Парная изнутри: солнечный луч из окна на полке"></video>
+        <div class="frame">
+          <video class="hour__video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1080" height="1350"
+                 poster="assets/img/19-banya-1080.webp?v=1" data-src="assets/video/19-banya-1080.mp4?v=1"
+                 aria-label="Парная изнутри: солнечный луч на полке"></video>
         </div>
-        <figcaption>Парная, снято летом. Кадр из&nbsp;видео <a href="https://vk.com/clip-228642738_456239216" rel="noopener" target="_blank">ВК @mesto.gedonista</a></figcaption>
+        <figcaption>Парная, снято летом · <a href="https://vk.com/clip-228642738_456239216" rel="noopener" target="_blank">ВК</a></figcaption>
       </figure>
     </section>
 
+    <div class="between"><span class="between__line" aria-hidden="true"></span><p class="between__text"><span class="between__gap">Ещё три часа</span> Несколько шагов по&nbsp;снегу</p></div>
+
+    <!-- 22:00 -->
     <section class="hour hour--full" id="v2200" data-light="night" aria-labelledby="h-2200">
       <figure class="hour__media">
-        <div class="hour__frame">
-          <video class="hour__video" muted loop playsinline preload="none" width="1080" height="675"
+        <div class="frame">
+          <video class="hour__video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1080" height="675"
                  poster="assets/img/22-chan-864.webp?v=1" data-src="assets/video/22-chan-864.mp4?v=1"
                  data-poster-wide="assets/img/22-chan-wide-1080.webp?v=1" data-src-wide="assets/video/22-chan-wide-1080.mp4?v=1"
                  aria-label="Ночью над чаном поднимается пар, за ним гирлянда и берёзы"></video>
@@ -95,20 +147,23 @@
       <div class="hour__text">
         <p class="hour__time"><time datetime="22:00">22:00</time></p>
         <h2 class="hour__title" id="h-2200">Чан под открытым небом</h2>
-        <p class="hour__body">Горячая вода, вокруг снег и&nbsp;берёзы, над головой гирлянда. Хозяева называют чан своим лучшим приобретением для&nbsp;дома.</p>
+        <p class="hour__body">Горячая вода, вокруг снег и&nbsp;берёзы, над&nbsp;головой гирлянда. Хозяева называют чан своим лучшим приобретением для&nbsp;дома.</p>
       </div>
-      <p class="hour__under"><span>Чан — 4&nbsp;000&nbsp;₽ к&nbsp;аренде, в&nbsp;любой день.</span> <span>Чан в&nbsp;феврале. Кадр из&nbsp;видео <a href="https://vk.com/clip-228642738_456239068" rel="noopener" target="_blank">ВК @mesto.gedonista</a></span></p>
+      <p class="hour__under"><span>Чан&nbsp;— 4&nbsp;000&nbsp;₽ к&nbsp;аренде, в&nbsp;любой день.</span> <span>Чан в&nbsp;феврале · <a href="https://vk.com/clip-228642738_456239068" rel="noopener" target="_blank">ВК</a></span></p>
     </section>
 
+    <div class="between"><span class="between__line" aria-hidden="true"></span><p class="between__text"><span class="between__gap">Полтора часа спустя</span> Обратно в&nbsp;тепло, под&nbsp;плед</p></div>
+
+    <!-- 23:30 -->
     <section class="hour hour--screen" id="v2330" data-light="cinema" aria-labelledby="h-2330">
       <figure class="hour__media">
-        <div class="hour__frame">
-          <img src="assets/img/23-kino-1440.webp?v=1"
-               srcset="assets/img/23-kino-900.webp?v=1 900w, assets/img/23-kino-1440.webp?v=1 1440w"
-               sizes="(min-width: 900px) 80vw, 100vw" width="1440" height="1800"
-               alt="Тёмный зал: на стене проекция мультфильма, рядом ёлка и горящие свечи" loading="lazy" decoding="async">
+        <div class="frame">
+          <img src="assets/img/23-kino-zriteli-1440.webp?v=1"
+               srcset="assets/img/23-kino-zriteli-900.webp?v=1 900w, assets/img/23-kino-zriteli-1440.webp?v=1 1440w"
+               sizes="(min-width: 900px) 76vw, 100vw" width="1440" height="1421"
+               alt="Компания гостей за длинным столом со свечами и цветами смотрит кино: проекция во всю стену зала" loading="lazy" decoding="async">
         </div>
-        <figcaption>Зал в&nbsp;январе. Фото из&nbsp;Instagram <a href="https://www.instagram.com/p/DEjhqLdzEdc/" rel="noopener" target="_blank">@mesto.gedonista</a></figcaption>
+        <figcaption>Зал в&nbsp;декабре · <a href="https://www.instagram.com/p/DD2HJYLvv6u/" rel="noopener" target="_blank">Instagram</a></figcaption>
       </figure>
       <div class="hour__text">
         <p class="hour__time"><time datetime="23:30">23:30</time></p>
@@ -123,96 +178,140 @@
       </div>
     </section>
 
-    <section class="hour hour--photo-right" id="v1000" data-light="day" aria-labelledby="h-1000">
+    <div class="between between--night"><span class="between__line" aria-hidden="true"></span><p class="between__text"><span class="between__gap">Ночь</span> Шестеро остаются ночевать</p></div>
+
+    <!-- 10:00 -->
+    <section class="hour hour--right" id="v1000" data-light="day" aria-labelledby="h-1000">
       <div class="hour__text">
         <p class="hour__time"><time datetime="10:00">10:00</time></p>
         <h2 class="hour__title" id="h-1000">Длинный завтрак</h2>
-        <p class="hour__body">Летом его накрывают на&nbsp;веранде под&nbsp;терракотовым парусом, зимой — за&nbsp;длинным столом у&nbsp;панорамных окон. Кухня с&nbsp;посудой и&nbsp;посудомойкой, так что готовить можно всерьёз.</p>
+        <p class="hour__body">Летом его накрывают на&nbsp;веранде под&nbsp;терракотовым парусом, зимой&nbsp;— за&nbsp;длинным столом у&nbsp;панорамных окон. Кухня с&nbsp;посудой и&nbsp;посудомойкой, так что готовить можно всерьёз.</p>
       </div>
       <figure class="hour__media">
-        <div class="hour__frame">
+        <div class="frame">
           <img src="assets/img/10-utro-1440.webp?v=1"
                srcset="assets/img/10-utro-900.webp?v=1 900w, assets/img/10-utro-1440.webp?v=1 1440w"
-               sizes="(min-width: 900px) 52vw, 100vw" width="1440" height="1800"
+               sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="1800"
                alt="Утро: ноги в шерстяных носках на подоконнике, за окном лес" loading="lazy" decoding="async">
         </div>
-        <figcaption>Утро в&nbsp;ноябре. Фото из&nbsp;Instagram <a href="https://www.instagram.com/p/DCy4PQEoanJ/" rel="noopener" target="_blank">@mesto.gedonista</a></figcaption>
+        <figcaption>Утро в&nbsp;ноябре · <a href="https://www.instagram.com/p/DCy4PQEoanJ/" rel="noopener" target="_blank">Instagram</a></figcaption>
       </figure>
       <figure class="hour__aside">
-        <img src="assets/img/10-veranda-900.webp?v=1" width="900" height="1194"
-             alt="Веранда летом: тёмно-зелёный дом, панорамные двери, терракотовый парус над настилом" loading="lazy" decoding="async">
-        <figcaption>Веранда летом. <a href="https://www.instagram.com/p/DOl1znQCPWA/" rel="noopener" target="_blank">Instagram</a></figcaption>
+        <div class="frame frame--sm">
+          <img src="assets/img/10-stol-utro-854.webp?v=1" width="854" height="1138"
+               alt="Утренний стол: высокие свечи, ветка в вазе, рука тянется к ней" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Стол в&nbsp;апреле · <a href="https://www.instagram.com/p/DXDxivJjPQe/" rel="noopener" target="_blank">Instagram</a></figcaption>
       </figure>
     </section>
 
+    <!-- Цены -->
     <section class="price" id="ceny" data-light="day" aria-labelledby="h-ceny">
       <div class="price__head">
         <h2 class="price__title" id="h-ceny">Сколько стоит вечер</h2>
-        <p class="price__lead">Дом сдаётся целиком, на&nbsp;сутки или на&nbsp;несколько часов. Цены от&nbsp;владельца, ноябрь 2026.</p>
+        <p class="price__lead">Дом сдаётся целиком&nbsp;— на&nbsp;сутки или на&nbsp;несколько часов. Цены от&nbsp;владельца, ноябрь 2026.</p>
       </div>
-
-      <dl class="price__list">
-        <div><dt>Сутки до&nbsp;15&nbsp;гостей, пн–чт</dt><dd>15&nbsp;000&nbsp;₽</dd></div>
-        <div><dt>Сутки до&nbsp;15&nbsp;гостей, пт–вс и&nbsp;праздники</dt><dd>20&nbsp;000&nbsp;₽</dd></div>
-        <div><dt>Баня, в&nbsp;любой день</dt><dd>4&nbsp;000&nbsp;₽</dd></div>
-        <div><dt>Чан, в&nbsp;любой день</dt><dd>4&nbsp;000&nbsp;₽</dd></div>
-        <div><dt>Больше 15&nbsp;гостей, за&nbsp;всю компанию</dt><dd>+500&nbsp;₽ в&nbsp;час</dd></div>
-        <div><dt>На&nbsp;несколько часов</dt><dd>от&nbsp;2&nbsp;500&nbsp;₽ в&nbsp;час</dd></div>
-      </dl>
-      <p class="price__small">В&nbsp;выходные почасовая аренда — от&nbsp;3&nbsp;000&nbsp;₽ в&nbsp;час. Больше 25&nbsp;гостей — обсудим отдельно. Новый год — по&nbsp;отдельному праздничному прайсу.</p>
-
-      <form class="calc" id="calc" aria-labelledby="h-calc">
-        <h3 class="calc__title" id="h-calc">Посчитайте свой вечер</h3>
-        <fieldset class="calc__group">
-          <legend>Когда</legend>
-          <label class="chip"><input type="radio" name="day" value="wd"><span>Будни, пн–чт</span></label>
-          <label class="chip"><input type="radio" name="day" value="we" checked><span>Выходные, пт–вс</span></label>
-        </fieldset>
-        <fieldset class="calc__group">
-          <legend>Сколько вас</legend>
-          <label class="chip"><input type="radio" name="guests" value="15" checked><span>До&nbsp;15</span></label>
-          <label class="chip"><input type="radio" name="guests" value="25"><span>16–25</span></label>
-          <label class="chip"><input type="radio" name="guests" value="26"><span>Больше 25</span></label>
-        </fieldset>
-        <fieldset class="calc__group">
-          <legend>Что добавить</legend>
-          <label class="chip"><input type="checkbox" name="banya" checked><span>Баня +4&nbsp;000&nbsp;₽</span></label>
-          <label class="chip"><input type="checkbox" name="chan" checked><span>Чан +4&nbsp;000&nbsp;₽</span></label>
-        </fieldset>
-        <div class="calc__sum" aria-live="polite">
-          <p class="calc__label">Итого за&nbsp;сутки</p>
-          <p class="calc__total"><output name="total" for="calc">28&nbsp;000&nbsp;₽</output></p>
-          <p class="calc__extra" hidden></p>
+      <div class="price__body">
+        <div class="price__col">
+          <dl class="price__list">
+            <div><dt>Сутки до&nbsp;15&nbsp;гостей, пн–чт</dt><dd>15&nbsp;000&nbsp;₽</dd></div>
+            <div><dt>Сутки до&nbsp;15&nbsp;гостей, пт–вс и&nbsp;праздники</dt><dd>20&nbsp;000&nbsp;₽</dd></div>
+            <div><dt>Баня, в&nbsp;любой день</dt><dd>4&nbsp;000&nbsp;₽</dd></div>
+            <div><dt>Чан, в&nbsp;любой день</dt><dd>4&nbsp;000&nbsp;₽</dd></div>
+            <div><dt>Больше 15&nbsp;гостей, за&nbsp;всю компанию</dt><dd>+500&nbsp;₽ <small>в&nbsp;час</small></dd></div>
+            <div><dt>На&nbsp;несколько часов</dt><dd><small>от</small> 2&nbsp;500&nbsp;₽ <small>в&nbsp;час</small></dd></div>
+          </dl>
+          <p class="price__small">В&nbsp;выходные почасовая аренда&nbsp;— от&nbsp;3&nbsp;000&nbsp;₽ в&nbsp;час. Больше 25&nbsp;гостей&nbsp;— обсудим отдельно. Новый&nbsp;год&nbsp;— по&nbsp;отдельному праздничному прайсу.</p>
         </div>
-        <p class="calc__msg-label">Текст заявки</p>
-        <p class="calc__msg">Здравствуйте! Хотим к&nbsp;вам: выходные, до&nbsp;15&nbsp;гостей, сутки + баня + чан. По&nbsp;сайту выходит 28&nbsp;000&nbsp;₽. Подскажите свободные даты?</p>
-        <p class="calc__actions">
-          <a class="btn calc__send" href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
-          <span class="calc__status" role="status"></span>
-        </p>
-        <p class="calc__hint">Кнопка скопирует текст заявки и&nbsp;откроет чат — останется вставить и&nbsp;отправить.</p>
-      </form>
+
+        <form class="calc" id="calc" aria-labelledby="h-calc">
+          <h3 class="calc__title" id="h-calc">Посчитайте свой вечер</h3>
+          <fieldset class="calc__group">
+            <legend>Когда</legend>
+            <label class="chip"><input type="radio" name="day" value="wd"><span>Будни, пн–чт</span></label>
+            <label class="chip"><input type="radio" name="day" value="we" checked><span>Выходные, пт–вс</span></label>
+          </fieldset>
+          <fieldset class="calc__group">
+            <legend>Сколько вас</legend>
+            <label class="chip"><input type="radio" name="guests" value="15" checked><span>До&nbsp;15</span></label>
+            <label class="chip"><input type="radio" name="guests" value="25"><span>16–25</span></label>
+            <label class="chip"><input type="radio" name="guests" value="26"><span>Больше 25</span></label>
+          </fieldset>
+          <fieldset class="calc__group">
+            <legend>Что добавить</legend>
+            <label class="chip"><input type="checkbox" name="banya" checked><span>Баня +4&nbsp;000&nbsp;₽</span></label>
+            <label class="chip"><input type="checkbox" name="chan" checked><span>Чан +4&nbsp;000&nbsp;₽</span></label>
+          </fieldset>
+          <div class="calc__sum" aria-live="polite">
+            <p class="calc__label">Итого за&nbsp;сутки</p>
+            <p class="calc__total"><output name="total" for="calc">28&nbsp;000&nbsp;₽</output></p>
+            <p class="calc__extra" hidden></p>
+          </div>
+          <p class="calc__msg-label">Текст заявки</p>
+          <p class="calc__msg">Здравствуйте! Хотим к&nbsp;вам: выходные, до&nbsp;15&nbsp;гостей, сутки + баня + чан. По&nbsp;сайту выходит 28&nbsp;000&nbsp;₽. Подскажите свободные даты?</p>
+          <p class="calc__actions">
+            <a class="btn calc__send" href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
+            <span class="calc__status" role="status"></span>
+          </p>
+          <p class="calc__hint">Кнопка скопирует текст заявки и&nbsp;откроет чат&nbsp;— останется вставить и&nbsp;отправить.</p>
+        </form>
+      </div>
     </section>
 
+    <!-- Адрес -->
     <section class="where" id="adres" data-light="day" aria-labelledby="h-adres">
-      <h2 class="where__title" id="h-adres">Как доехать</h2>
-      <div class="where__body">
+      <figure class="where__media">
+        <div class="frame">
+          <img src="assets/img/dom-noch-1440.webp?v=1"
+               srcset="assets/img/dom-noch-900.webp?v=1 900w, assets/img/dom-noch-1440.webp?v=1 1440w"
+               sizes="(min-width: 1280px) 1280px, 100vw" width="1440" height="1800"
+               alt="Дом ночью зимой: гирлянда над панорамной дверью, внутри горит ёлка" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Дом в&nbsp;декабре · <a href="https://www.instagram.com/p/DDEhpMvTBb8/" rel="noopener" target="_blank">Instagram</a></figcaption>
+      </figure>
+      <div class="where__text">
+        <h2 class="where__title" id="h-adres">Как доехать</h2>
+        <div class="where__info">
         <p class="where__addr">Посёлок Сингапай, территория КФХ&nbsp;«Рута»,&nbsp;12/2</p>
-        <p>10&nbsp;минут от&nbsp;Нефтеюганска. Такси обратно лучше заказать заранее — машину сюда ждут минут двадцать.</p>
+        <p class="where__body">10&nbsp;минут от&nbsp;Нефтеюганска. Такси обратно лучше заказать заранее&nbsp;— машину сюда ждут минут двадцать.</p>
         <p class="where__links">
-          <a class="btn btn--ghost" href="https://yandex.ru/maps/org/mesto_gedonista/96885686650/" target="_blank" rel="noopener">Открыть в&nbsp;Яндекс Картах</a>
           <a class="btn" href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a>
+          <a class="btn btn--ghost" href="https://yandex.ru/maps/org/mesto_gedonista/96885686650/" target="_blank" rel="noopener">Открыть в&nbsp;Яндекс Картах</a>
         </p>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- ===== Подвал ===== -->
   <footer class="foot">
-    <p class="foot__name">Место гедониста · Сингапай</p>
-    <p class="foot__links"><a href="https://www.instagram.com/mesto.gedonista/" target="_blank" rel="noopener">Instagram @mesto.gedonista</a> <a href="https://vk.com/mesto.gedonista" target="_blank" rel="noopener">ВК mesto.gedonista</a></p>
-    <p class="foot__note">Фото и&nbsp;видео — из&nbsp;аккаунтов «Места гедониста». Цены — от&nbsp;владельца, ноябрь 2026. Демо-концепт, не&nbsp;официальный сайт базы.</p>
+    <div class="foot__inner">
+      <div class="foot__brand">
+        <p class="foot__name">Место гедониста</p>
+        <p class="foot__tag">Место, где телефон кладут экраном вниз</p>
+      </div>
+      <div class="foot__col">
+        <p class="foot__h">Адрес</p>
+        <p>Сингапай, КФХ&nbsp;«Рута»,&nbsp;12/2<br>10&nbsp;минут от&nbsp;Нефтеюганска</p>
+        <p><a href="https://yandex.ru/maps/org/mesto_gedonista/96885686650/" target="_blank" rel="noopener">Яндекс Карты</a></p>
+      </div>
+      <div class="foot__col">
+        <p class="foot__h">Связь</p>
+        <p><a href="https://max.ru/u/f9LHodD0cOLaY0QWOI_nVbSbi6RzxVHj2z8PKyE7IdGz8zfiN4PkCBS8Sq8" target="_blank" rel="noopener">Написать в&nbsp;MAX</a></p>
+        <p><a href="#ceny">Цены и&nbsp;подбор</a></p>
+      </div>
+      <div class="foot__col">
+        <p class="foot__h">Фото и&nbsp;видео</p>
+        <p><a href="https://www.instagram.com/mesto.gedonista/" target="_blank" rel="noopener">Instagram @mesto.gedonista</a></p>
+        <p><a href="https://vk.com/mesto.gedonista" target="_blank" rel="noopener">ВК mesto.gedonista</a></p>
+      </div>
+    </div>
+    <div class="foot__base">
+      <p>Фото и&nbsp;видео&nbsp;— из&nbsp;аккаунтов «Места гедониста». Цены&nbsp;— от&nbsp;владельца, ноябрь 2026. Демо-концепт, не&nbsp;официальный сайт базы.</p>
+      <a class="foot__top" href="#top">Наверх <svg class="arr arr--up" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1.5v12.5M1.75 9.75 6 14l4.25-4.25"/></svg></a>
+    </div>
   </footer>
 
-  <script src="app.js?v=8" defer></script>
+  <script src="app.js?v=11" defer></script>
 </body>
 </html>
